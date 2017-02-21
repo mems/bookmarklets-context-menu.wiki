@@ -1,12 +1,11 @@
-Bookmarklets are blocked by CSP in Firefox but **not Chrome**. Firefox bookmarklet = `inline-script`.
-
-Chrome execute bookmarklet ignoring CSP directives. But subsequent scripts (injected scripts by the bookmarklet: `document.createElement("script")`) are subject to CSP.
-
-But:
-
 > [Policy](https://www.w3.org/TR/CSP/#policy) enforced on a resource SHOULD NOT interfere with the operation of user-agent features like addons, extensions, or bookmarklets
 
 — [Content Security Policy Level 3](https://www.w3.org/TR/CSP/#extensions)
+
+But implementations are incorrect:
+
+- Firefox: bookmarklets are executed as non-privileged `inline-script`, blocked by CSP in Firefox
+- Chrome: execute bookmarklet as non-privileged script, but ignoring CSP directives. Subsequent scripts (injected scripts by the bookmarklet. Ex: `document.createElement("script")`) are still subject to CSP.
 
 See also:
 
