@@ -1,4 +1,6 @@
-Bookmarklets are blocked by CSP (by default): bookmarklet = `inline-script`
+Bookmarklets are blocked by CSP in Firefox but **not Chrome**. Firefox bookmarklet = `inline-script`.
+
+Chrome execute bookmarklet ignoring CSP directives. But subsequent scripts (injected scripts by the bookmarklet: `document.createElement("script")`) are subject to CSP.
 
 But:
 
@@ -66,9 +68,9 @@ Recreate the bookmarks hierarchy, but with only bookmarklets in a context menu.
 
 ### Navigation event
 
-Listen to `javascript:` URIs  navigation
+Listen to `javascript:` URIs navigation.
 
-**It's doesn't work. WebExtension API `webNavigation.onBeforeNavigate` (in Firefox) don't receive any event when navigate to javascript: URIs**
+**It's doesn't work. WebExtension API `webNavigation.onBeforeNavigate` (in Firefox and Chrome) don't receive any event when navigate to javascript: URIs**
 
 - [HTML Standard - Javascript protocol](https://html.spec.whatwg.org/multipage/browsers.html#javascript-protocol)
 
