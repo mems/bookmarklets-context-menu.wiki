@@ -1,6 +1,6 @@
-> [Policy](https://www.w3.org/TR/CSP/#policy) enforced on a resource SHOULD NOT interfere with the operation of user-agent features like addons, extensions, or bookmarklets
+> [Policy](https://www.w3.org/TR/CSP3/#policy) enforced on a resource SHOULD NOT interfere with the operation of user-agent features like addons, extensions, or bookmarklets. These kinds of features generally advance the user’s priority over page authors, as espoused in [\[HTML-DESIGN\]](https://www.w3.org/TR/CSP3/#biblio-html-design).
 
-— [Content Security Policy Level 3](https://www.w3.org/TR/CSP/#extensions)
+— [Content Security Policy Level 3](https://www.w3.org/TR/CSP3/#extensions)
 
 But implementations are incorrect:
 
