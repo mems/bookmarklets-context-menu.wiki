@@ -54,6 +54,7 @@ Create a custom protocol. Ex: `bookmarklet:`:
 
 - [Chrome custom protocol handling, simon and garfunkle style](https://github.com/rynomad/protochrome)
 - [Custom protocol handler in chrome - Stack Overflow](http://stackoverflow.com/questions/7087728/custom-protocol-handler-in-chrome)
+- [1271553 – Add ability to implement programmable custom protocol handler](https://bugzilla.mozilla.org/show_bug.cgi?id=1271553)
 
 ### Contextmenu
 
