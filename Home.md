@@ -50,6 +50,8 @@ Create a custom protocol. Ex: `bookmarklet:`:
 - register it with [`navigator.registerProtocolHandler()`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/registerProtocolHandler) to point Point to an empty document (like `about:blank?%s` or `https://book.markl.et/%s`) that the WebExtension could handle for execute the bookmarklet source
 - or create a native application handle the protocol (more complexe)
 
+Note: the protocol name need to be prefixed by `web+` if it's not from the [provided list](https://html.spec.whatwg.org/multipage/webappapis.html#custom-handlers:dom-navigator-registerprotocolhandler-4)
+
 **It's not ideal, because the user neet to update all bookmarklets to use this custom protocol and she/he want to execute the bookmarklet for the current document, not to navigate to an other document/application, then go back.**
 
 - [Chrome custom protocol handling, simon and garfunkle style](https://github.com/rynomad/protochrome)
@@ -61,6 +63,14 @@ Create a custom protocol. Ex: `bookmarklet:`:
 Recreate the bookmarks hierarchy, but with only bookmarklets in a context menu.
 
 **On the best working solution, but require a specific UI (context menu)**
+
+### Navigation event
+
+Listen to `javascript:` URIs  navigation
+
+**It's doesn't work. WebExtension API `webNavigation.onBeforeNavigate` (in Firefox) don't receive any event when navigate to javascript: URIs**
+
+- [HTML Standard - Javascript protocol](https://html.spec.whatwg.org/multipage/browsers.html#javascript-protocol)
 
 ### Toggle CSP
 
