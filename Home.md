@@ -86,7 +86,8 @@ Note: the protocol name need to be prefixed by `web+` if it's not from the [prov
 Recreate the bookmarks hierarchy, but with only bookmarklets in a context menu.
 
 ### Navigation event
-**It's doesn't work. WebExtension API `webNavigation.onBeforeNavigate` (in Firefox and Chrome) don't receive any event when navigate to javascript: URIs**
+
+**It's doesn't work. WebExtension API `webNavigation.onBeforeNavigate` (in Firefox and Chrome) don't receive any event when navigate to `javascript:` URIs.** In fact only `ftp://`, `http(s)://` and custom protocols (registered or not) are handled, but not `javascript:`, `data:` nor `moz-extension://`
 
 Listen to `javascript:` URIs navigation.
 
