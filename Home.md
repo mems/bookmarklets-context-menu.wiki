@@ -12,6 +12,7 @@ See also:
 - [233903 - CSP: Bookmarklets should bypass pages' policies. - chromium - Monorail](https://bugs.chromium.org/p/chromium/issues/detail?id=233903)
 - [866522 – Bookmarklets affected by CSP](https://bugzilla.mozilla.org/show_bug.cgi?id=866522)
 - [1267027 – Page CSP should not apply to content inserted by content scripts.](https://bugzilla.mozilla.org/show_bug.cgi?id=1267027)
+- [615708 – CSP blocks content injected by add-ons (including data: URLs)](https://bugzilla.mozilla.org/show_bug.cgi?id=615708)
 - [Bug 149000 – Some extensions triggers CSP violation reports](https://bugs.webkit.org/show_bug.cgi?id=149000)
 - [Content Security Policy - Browser add-ons and extensions exemption — Wikipedia](https://en.wikipedia.org/wiki/Content_Security_Policy#Browser_add-ons_and_extensions_exemption)
 - [Bookmarklets are Dead… – Making Instapaper – Medium](https://medium.com/making-instapaper/bookmarklets-are-dead-d470d4bbb626)
