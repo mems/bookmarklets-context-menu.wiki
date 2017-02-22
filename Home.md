@@ -48,6 +48,7 @@ Intercept the `report-uri /my-custom-resport-url` request or use the [`securityp
 
 - [CSP: report-uri - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/report-uri)
 - [1302962 – CSP: Implement SecurityPolicyViolationEvent](https://bugzilla.mozilla.org/show_bug.cgi?id=1302962)
+- [1341594 – WebRequest listeners are not triggered for CSP report requests](https://bugzilla.mozilla.org/show_bug.cgi?id=1341594#c2) - To get request body with WebExtensions `webRequest` require at least Firefox 53
 
 ### Bookrmarklet source-hash to CSP
 
