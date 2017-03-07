@@ -66,6 +66,8 @@ Add source hashes of all bookmarklets to the CSP `script-src` directive
 
 — [CSP for the web we have | Mozilla Security Blog](https://blog.mozilla.org/security/2014/10/04/csp-for-the-web-we-have/)
 
+See the [`add-csp-source-hash-idea` branch](https://github.com/mems/bookmarklets-context-menu/tree/add-csp-source-hash-idea)
+
 ### Custom protocol
 
 **It's not ideal, because the user neet to update all bookmarklets to use this custom protocol and she/he want to execute the bookmarklet for the current document, not to navigate to an other document/application, then go back. And it's hard to implement.**
