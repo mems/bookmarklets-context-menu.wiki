@@ -116,3 +116,33 @@ Use WebExtension page action.
 Note: WebDeveloper tools network tab display the original header (as defined before addons rewrite it).
 
 Note: Does browsers have an internal limit (client side) for header length?
+
+Firefox call stack from bookmark click to javascript: URI execution:
+
+	menupopup#BMB_bookmarksPopup.onclick - browser/base/content/browser.xul
+	↳ BookmarksEventHandler.onClick - browser/base/content/browser-places.js
+	  ↳ BookmarksEventHandler.onCommand - browser/base/content/browser-places.js
+	    ↳ PlacesUIUtils.openNodeWithEvent - browser/components/places/PlacesUIUtils.jsm
+	      ↳ PlacesUIUtils._openNodeIn - browser/components/places/PlacesUIUtils.jsm
+	        ↳ openUILinkIn - browser/base/content/utilityOverlay.js
+	          ↳ openLinkIn - browser/base/content/utilityOverlay.js
+	            ↳ loadURIWithFlags - toolkit/content/widgets/browser.xml
+	              ↳ loadURIWithOptions - toolkit/content/widgets/browser.xml
+	                ↳ RemoteWebNavigation#loadURIWithOptions - toolkit/components/remotebrowserutils/RemoteWebNavigation.js
+	                  ↳ _sendMessage → browser.messageManager.sendAsyncMessage "WebNavigation:LoadURI" - toolkit/components/remotebrowserutils/RemoteWebNavigation.js
+	                    ↳ receiveMessage "WebNavigation:LoadURI" - toolkit/content/browser-child.js
+	                      ↳ loadURI - toolkit/content/browser-child.js
+	                        ↳ nsDocShell::LoadURIWithOptions - docshell/base/nsDocShell.cpp
+	                          ↳ nsDocShell::LoadURI - docshell/base/nsDocShell.cpp
+	                            ↳ nsDocShell::InternalLoad - docshell/base/nsDocShell.cpp
+	                              ↳ nsDocShell::DoURILoad - docshell/base/nsDocShell.cpp where channel = nsJSChannel dom/jsurl/nsJSProtocolHandler.cpp; uriLoader = do_GetService("@mozilla.org/uriloader;1"
+	                                ↳ nsDocShell::DoChannelLoad - docshell/base/nsDocShell.cpp
+	                                  ↳ nsURILoader::OpenURI - uriloader/base/nsURILoader.cpp
+	                                    ↳ nsURILoader::OpenChannel - uriloader/base/nsURILoader.cpp
+	                                      ↳ nsJSChannel::GetURI - dom/jsurl/nsJSProtocolHandler.cpp
+	                                        ↳ ??
+	                                          ↳ nsJSChannel::AsyncOpen - dom/jsurl/nsJSProtocolHandler.cpp
+	                                            ↳ nsJSChannel::EvaluateScript - dom/jsurl/nsJSProtocolHandler.cpp
+
+- [mozilla-central - DXR](https://dxr.mozilla.org/mozilla-central/source/)
+- [Necko walkthrough - Mozilla | MDN](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Necko/Necko_walkthrough)
