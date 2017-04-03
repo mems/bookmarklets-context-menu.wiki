@@ -4,7 +4,7 @@
 
 But implementations are incorrect:
 
-- Firefox: bookmarklets are executed as non-privileged script, blocked by CSP (`inline-script`). And `document.execCommand("cut")` (or `"copy"`) is not allowed, will log the following error: `document.execCommand('cut'/'copy') was denied because it was not called from inside a short running user-generated event handler.`.
+- Firefox: bookmarklets are executed as non-privileged script, blocked by CSP (`unsafe-inline` script). And `document.execCommand("cut")` (or `"copy"`) is not allowed, will log the following error: `document.execCommand('cut'/'copy') was denied because it was not called from inside a short running user-generated event handler.`.
 - Chrome: execute bookmarklet as non-privileged script, but ignoring CSP directives. However subsequent resource (injected scripts by the bookmarklet. Ex: `document.createElement("script")`) are still subject to CSP, CORS check and mixed content restriction (HTTPS vs HTTP)
 
 See also:
