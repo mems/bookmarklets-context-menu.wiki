@@ -85,7 +85,7 @@ Note: the protocol name need to be prefixed by `web+` if it's not from the [prov
 
 ### Context menu
 
-**On the best working solution, but require a specific UI (context menu)**
+**The only one working solution, but require a specific UI (context menu). Still face issues with mixed content restrictions (HTTPS vs HTTP) and CSP applied on injected subresource**
 
 Recreate the bookmarks hierarchy, but with only bookmarklets in a context menu.
 
