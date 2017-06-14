@@ -4,7 +4,7 @@
 
 But implementations are incorrect:
 
-- Firefox: bookmarklets are executed as non-privileged script, blocked by CSP (`unsafe-inline` script). And `document.execCommand("cut")` (or `"copy"`) is not allowed, will log the following error: `document.execCommand('cut'/'copy') was denied because it was not called from inside a short running user-generated event handler.`.
+- Firefox: bookmarklets are executed as non-privileged script, blocked by CSP (`unsafe-inline` script). And `document.execCommand("cut")` (or `"copy"` or `"past"`) is not allowed, will log the following error: `document.execCommand('cut'/'copy') was denied because it was not called from inside a short running user-generated event handler.`.
 - Chrome: execute bookmarklet as non-privileged script, but ignoring CSP directives. However subsequent resource (injected scripts by the bookmarklet. Ex: `document.createElement("script")`) are still subject to CSP, CORS check and mixed content restriction (HTTPS vs HTTP)
 
 See also:
@@ -70,18 +70,20 @@ See the [`add-csp-source-hash-idea` branch](https://github.com/mems/bookmarklets
 
 ### Custom protocol
 
-**It's not ideal, because the user neet to update all bookmarklets to use this custom protocol and she/he want to execute the bookmarklet for the current document, not to navigate to an other document/application, then go back. And it's hard to implement.**
+**It's not ideal, because the user net to update all her/his bookmarklets to use this custom protocol and she/he want to execute the bookmarklet for the current document, not to navigate to an other document/application, then go back. And it's hard to implement.**
 
 Create a custom protocol. Ex: `bookmarklet:`:
 
-- register it with [`navigator.registerProtocolHandler()`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/registerProtocolHandler) to point Point to an empty document (like `about:blank?%s` or `https://book.markl.et/%s`) that the WebExtension could handle for execute the bookmarklet source
+- register it with [`navigator.registerProtocolHandler()`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/registerProtocolHandler) to point Point to an empty document (like `about:blank?%s` or `https://bookmarklet/%s`) that the WebExtension could handle for execute the bookmarklet source
 - or create a native application handle the protocol (more complexe)
 
-Note: the protocol name need to be prefixed by `web+` if it's not from the [provided list](https://html.spec.whatwg.org/multipage/webappapis.html#custom-handlers:dom-navigator-registerprotocolhandler-4)
+Note: (as current implementation) the protocol name need to be prefixed by `web+` if it's not from the [provided list](https://html.spec.whatwg.org/multipage/webappapis.html#custom-handlers:dom-navigator-registerprotocolhandler-4)
 
 - [Chrome custom protocol handling, simon and garfunkle style](https://github.com/rynomad/protochrome)
 - [Custom protocol handler in chrome - Stack Overflow](http://stackoverflow.com/questions/7087728/custom-protocol-handler-in-chrome)
+- [1310427 - protocol handlers (for mailto etc)](https://bugzilla.mozilla.org/show_bug.cgi?id=1310427)
 - [1271553 – Add ability to implement programmable custom protocol handler](https://bugzilla.mozilla.org/show_bug.cgi?id=1271553)
+- [autoland: toolkit/components/extensions/schemas/extension_protocol_handlers.json@c2574d7124fa](https://hg.mozilla.org/integration/autoland/file/tip/toolkit/components/extensions/schemas/extension_protocol_handlers.json)
 
 ### Context menu
 
